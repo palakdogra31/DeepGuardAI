@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>DeepGuard AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="popup-logo">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L4 8V16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16V8L16 2Z" stroke="url(#sg)" stroke-width="2.5" fill="none"/>
+          <path d="M11 16L14.5 19.5L21 12" stroke="url(#sg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="sg" x1="4" y1="2" x2="28" y2="28"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D2FF"/></linearGradient></defs>
+        </svg>
+        <span>DeepGuard<b>.AI</b></span>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Analysis input -->
+      <div id="input-view">
+        <textarea id="ext-text" placeholder="Paste text to analyze, or click 'Scan Page' to analyze the current page..." rows="4"></textarea>
+        <div class="popup-actions">
+          <button class="btn-scan" id="btn-scan-page">🔍 Scan Page</button>
+          <button class="btn-analyze" id="btn-ext-analyze">Analyze</button>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading-view" class="hidden">
+        <div class="popup-spinner"></div>
+        <p>Analyzing...</p>
+      </div>
+
+      <!-- Results -->
+      <div id="result-view" class="hidden">
+        <div class="result-score" id="ext-score">0%</div>
+        <div class="result-badge" id="ext-badge">Analyzing</div>
+        <p class="result-explanation" id="ext-explanation"></p>
+        <button class="btn-reset" id="btn-ext-reset">← Analyze Another</button>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <a href="http://localhost:3000" target="_blank">Open Full Dashboard →</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

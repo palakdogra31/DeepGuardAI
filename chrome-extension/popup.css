@@ -1,0 +1,210 @@
+/* Chrome Extension Popup Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  background: #0a0b14;
+  color: #E8E9F3;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+}
+
+/* Header */
+.popup-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(17, 18, 40, 0.9);
+}
+
+.popup-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.popup-logo b {
+  background: linear-gradient(135deg, #6C63FF, #00D2FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main */
+.popup-main {
+  padding: 16px;
+  flex: 1;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  color: #E8E9F3;
+  font-family: inherit;
+  font-size: 13px;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  border-color: #6C63FF;
+}
+
+textarea::placeholder {
+  color: #5D5F72;
+}
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-scan, .btn-analyze {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-scan {
+  background: rgba(255,255,255,0.05);
+  color: #9395A5;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.btn-scan:hover {
+  background: rgba(255,255,255,0.08);
+  color: #E8E9F3;
+}
+
+.btn-analyze {
+  background: linear-gradient(135deg, #6C63FF, #00D2FF);
+  color: white;
+}
+
+.btn-analyze:hover {
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Loading */
+.popup-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: #6C63FF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 20px auto 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#loading-view {
+  text-align: center;
+  color: #9395A5;
+  font-size: 13px;
+}
+
+/* Results */
+#result-view {
+  text-align: center;
+}
+
+.result-score {
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6C63FF, #00D2FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.result-score.real { background: linear-gradient(135deg, #00E676, #00BFA5); -webkit-background-clip: text; }
+.result-score.fake { background: linear-gradient(135deg, #FF5252, #FF1744); -webkit-background-clip: text; }
+.result-score.misleading { background: linear-gradient(135deg, #FFB74D, #FF9800); -webkit-background-clip: text; }
+
+.result-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.result-badge.real { background: rgba(0,230,118,0.1); color: #00E676; }
+.result-badge.fake { background: rgba(255,82,82,0.1); color: #FF5252; }
+.result-badge.misleading { background: rgba(255,183,77,0.1); color: #FFB74D; }
+
+.result-explanation {
+  font-size: 12px;
+  color: #9395A5;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  text-align: left;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.btn-reset {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  color: #9395A5;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover {
+  background: rgba(255,255,255,0.08);
+  color: #E8E9F3;
+}
+
+/* Footer */
+.popup-footer {
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.popup-footer a {
+  color: #6C63FF;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.popup-footer a:hover {
+  color: #00D2FF;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
